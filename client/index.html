@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Healthcare Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navbar Starts -->
+
+    <nav>
+
+        <div class="logo">
+
+            🩺 AI HealthCare
+
+        </div>
+
+        <ul>
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="pages/chat.html">AI Chat</a></li>
+
+            <li><a href="pages/symptom.html">Symptoms</a></li>
+
+            <li><a href="pages/bmi.html">BMI</a></li>
+
+            <li><a href="pages/medicine.html">Medicine</a></li>
+
+            <li><a href="pages/contact.html">Contact</a></li>
+
+            <li><a href="pages/login.html" class="login-btn">Login</a></li>
+            <li><a href="pages/appointment.html">Appointment</a></li>
+            <li><a href="pages/emergency.html">Emergency</a></li>
+            <li><a href="pages/dashboard.html">Dashboard</a></li>
+            <button id="themeBtn">🌙</button>
+
+        </ul>
+
+    </nav>
+    <!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">🚀 AI Powered Healthcare</span>
+
+        <h1>
+            Your Personal
+            <span>AI HealthCare Assistant</span>
+        </h1>
+
+        <p>
+            Get AI-powered health guidance, symptom analysis,
+            medicine information, BMI calculation and much more —
+            all in one secure platform.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="pages/chat.html" class="btn-primary">
+                Start AI Chat
+            </a>
+
+            <a href="#features" class="btn-secondary">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="assets/images/doctor.png" alt="AI Doctor">
+
+    </div>
+
+</section>
+/* Quick Access */
+
+.quick-access{
+
+    padding:80px;
+
+}
+
+.quick-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.quick-card{
+
+    background:#161f33;
+
+    color:white;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+    font-size:22px;
+
+}
+
+.quick-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px rgba(0,217,255,.4);
+
+}
+
+.quick-card h3{
+
+    margin-top:15px;
+
+    color:#00d9ff;
+
+}
+<section class="quick-access">
+
+    <h2 class="section-title">Quick Access</h2>
+
+    <div class="quick-container">
+
+        <a href="pages/chat.html" class="quick-card">
+            <div>💬</div>
+            <h3>AI Chat</h3>
+            <p>Talk to your AI Health Assistant.</p>
+        </a>
+
+        <a href="pages/bmi.html" class="quick-card">
+            <div>📊</div>
+            <h3>BMI Calculator</h3>
+            <p>Check your Body Mass Index.</p>
+        </a>
+
+        <a href="pages/symptom.html" class="quick-card">
+            <div>🤒</div>
+            <h3>Symptom Checker</h3>
+            <p>Analyze common symptoms.</p>
+        </a>
+
+        <a href="pages/medicine.html" class="quick-card">
+            <div>💊</div>
+            <h3>Medicine Guide</h3>
+            <p>Search medicine information.</p>
+        </a>
+
+    </div>
+
+</section>
+<!-- Features Section -->
+
+<section class="features" id="features">
+
+    <h2 class="section-title">Why Choose AI HealthCare?</h2>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>AI Health Chat</h3>
+            <p>Talk to an AI assistant and get instant health guidance anytime.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🩺</div>
+            <h3>Symptom Checker</h3>
+            <p>Enter your symptoms and receive AI-powered suggestions.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>BMI Calculator</h3>
+            <p>Know your Body Mass Index and maintain a healthy lifestyle.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">💊</div>
+            <h3>Medicine Guide</h3>
+            <p>Search medicines and understand their usage and precautions.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- Statistics Section -->
+
+<section class="stats">
+
+    <h2 class="section-title">Trusted by Thousands</h2>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h1>15K+</h1>
+            <p>Patients Helped</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>99%</h1>
+            <p>AI Accuracy</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>24/7</h1>
+            <p>Available</p>
+        </div>
+
+        <div class="stat-card">
+            <h1>500+</h1>
+            <p>Health Articles</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- Why Choose Us -->
+
+<section class="why-us">
+
+    <h2 class="section-title">Why Trust Our AI ?</h2>
+
+    <div class="why-container">
+
+        <div class="why-card">
+            <h3>🔒 Secure & Private</h3>
+            <p>Your health information is protected with modern security practices.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>⚡ Fast AI Response</h3>
+            <p>Receive quick AI-powered answers and recommendations.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>🌍 24/7 Availability</h3>
+            <p>Access healthcare guidance anytime, anywhere.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>🎯 High Accuracy</h3>
+            <p>AI assistance designed to provide reliable health information.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- Testimonials -->
+
+<section class="testimonials">
+
+    <h2 class="section-title">What Our Users Say</h2>
+
+    <div class="testimonial-container">
+
+        <div class="testimonial-card">
+            <p>
+                "The AI Health Assistant is easy to use and gives quick health guidance.
+                It has become my first stop for general health information."
+            </p>
+
+            <h4>- Priya S.</h4>
+        </div>
+
+        <div class="testimonial-card">
+            <p>
+                "The BMI Calculator and Symptom Checker are very helpful.
+                The website is simple and modern."
+            </p>
+
+            <h4>- Rahul K.</h4>
+        </div>
+
+        <div class="testimonial-card">
+            <p>
+                "A beautiful AI healthcare platform with useful features.
+                Looking forward to using the AI Chat."
+            </p>
+
+            <h4>- Anjali R.</h4>
+        </div>
+
+    </div>
+
+</section>
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <h2>🩺 AI HealthCare</h2>
+
+            <p>
+                Your trusted AI-powered healthcare companion for
+                symptom analysis, BMI calculation, medicine guidance,
+                and health awareness.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="pages/chat.html">AI Chat</a>
+            <a href="pages/symptom.html">Symptoms</a>
+            <a href="pages/contact.html">Contact</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>Contact</h3>
+
+            <p>📧 support@aihealthcare.com</p>
+
+            <p>📞 +91 9876543210</p>
+
+            <p>📍 India</p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+
+        © 2026 AI HealthCare Assistant | Developed by Pujitha
+
+    </p>
+
+</footer>
+<script src="js/theme.js"></script>
+
+</body>
+
+</html>

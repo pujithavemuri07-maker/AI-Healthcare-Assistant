@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Health Chat</title>
+
+    <link rel="stylesheet" href="../css/chat.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>🩺 AI HealthCare</h2>
+
+        <button id="newChatBtn">+ New Chat</button>
+        <button id="downloadBtn">📄 Download PDF</button>
+            <h3>Recent Chats</h3>
+
+<ul id="historyList">
+
+        </ul>
+
+    </div>
+
+    <div class="chat-area">
+
+        <h1>AI Health Assistant</h1>
+
+        <div class="chat-box" id="chatBox">
+
+    <div class="bot-message">
+        Hello 👋<br><br>
+        I am your AI Health Assistant.
+        <br>
+        How can I help you today?
+    </div>
+
+</div>
+
+        <div class="input-area">
+
+            <input
+    type="text"
+    id="userInput"
+    placeholder="Ask your health question..."
+>
+
+<button id="micBtn">🎤</button>
+<button id="sendBtn">Send</button>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/chat.js"></script>
+
+</body>
+
+</html>

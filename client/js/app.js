@@ -1,0 +1,1 @@
+console.log("AI HealthCare Assistant Loaded Successfully");

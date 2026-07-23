@@ -1,0 +1,78 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#0b111f;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:40px auto;
+}
+
+h1{
+    text-align:center;
+    color:#00d9ff;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#161f33;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    background:#00d9ff;
+    color:black;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin-top:30px;
+    color:#00d9ff;
+    text-decoration:none;
+}
+/* Responsive Design */
+
+@media (max-width:768px){
+
+    .container{
+
+        width:95%;
+
+        padding:20px;
+
+    }
+
+    input,
+    textarea,
+    select,
+    button{
+
+        width:100%;
+
+    }
+
+}

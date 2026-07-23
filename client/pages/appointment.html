@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+
+    <link rel="stylesheet" href="../css/appointment.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📅 Doctor Appointment</h1>
+
+        <input type="text" id="name" placeholder="Your Name">
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="tel" id="phone" placeholder="Phone Number">
+
+        <select id="doctor">
+
+            <option>General Physician</option>
+            <option>Cardiologist</option>
+            <option>Dermatologist</option>
+            <option>Neurologist</option>
+            <option>Orthopedic</option>
+
+        </select>
+
+        <input type="date" id="date">
+
+        <input type="time" id="time">
+
+        <textarea
+            id="reason"
+            placeholder="Reason for Visit"
+        ></textarea>
+
+        <button id="bookBtn">
+            Book Appointment
+        </button>
+
+        <div id="result"></div>
+
+        <a href="../index.html">
+            ⬅ Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+<script src="../js/appointment.js"></script>
+
+</body>
+</html>
