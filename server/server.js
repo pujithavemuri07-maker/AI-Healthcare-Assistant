@@ -1,6 +1,8 @@
+const axios = require("axios");
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+require("dotenv").config({ path: "./server/.env" });
+const ai = require("./config/gemini");
 
 const app = express();
 
@@ -12,24 +14,17 @@ app.use(express.json());
 ========================== */
 
 app.post("/chat", async (req, res) => {
-
     try {
-
         const { message } = req.body;
 
-        const response = await fetch("http://127.0.0.1:11434/api/generate", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-
-                model: "llama3.2",
-
-                prompt: `You are an AI Healthcare Assistant.
+        const response = await axios.post(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+            {
+                contents: [
+                    {
+                        parts: [
+                            {
+                                text: `You are an AI Healthcare Assistant.
 
 Give general health information only.
 
@@ -38,30 +33,25 @@ Do not diagnose diseases or replace a doctor.
 User:
 ${message}
 
-Assistant:`,
-
-                stream: false
-
-            })
-
-        });
-
-        const data = await response.json();
+Assistant:`
+                            }
+                        ]
+                    }
+                ]
+            }
+        );
 
         res.json({
-            reply: data.response
+            reply: response.data.candidates[0].content.parts[0].text
         });
 
     } catch (error) {
-
-        console.error(error);
+        console.error(error.response?.data || error.message);
 
         res.status(500).json({
-            reply: "Unable to connect to Ollama."
+            reply: "Unable to connect to Gemini."
         });
-
     }
-
 });
 
 
@@ -141,7 +131,6 @@ This information is for educational purposes only and is not a medical diagnosis
 ========================== */
 
 app.post("/medicine", async (req, res) => {
-    console.log("Medicine route called");
 
     try {
 
@@ -194,7 +183,6 @@ This information is for educational purposes only and should not replace profess
         });
 
         const data = await response.json();
-        console.log(data);
 
         res.json({
             reply: data.response

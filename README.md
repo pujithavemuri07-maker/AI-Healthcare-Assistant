@@ -117,3 +117,25 @@ https://github.com/pujithavemuri07-maker
 ## 📜 License
 
 This project is developed for educational purposes.
+## 📸 Project Screenshots
+
+### 🏠 Home Page
+![Home](screenshots/home.png)
+
+### 🤖 AI Chat
+![AI Chat](screenshots/chat.png)
+
+### 🩺 Symptom Checker
+![Symptom Checker](screenshots/symptom.png)
+
+### 💊 Medicine Guide
+![Medicine Guide](screenshots/medicine.png)
+
+### 📊 Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 📅 Appointment Booking
+![Appointment](screenshots/appointment.png)
+
+### 🚑 Emergency Assistance
+![Emergency](screenshots/emergency.png)
