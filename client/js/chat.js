@@ -50,6 +50,7 @@ sendBtn.addEventListener("click", async () => {
         });
 
         const data = await response.json();
+        console.log("Frontend received:", data);
 
         typeEffect(botDiv, data.reply);
         setTimeout(saveChat, 500);
@@ -178,16 +179,36 @@ function saveChat(){
     localStorage.setItem("chatHistory", chatBox.innerHTML);
 
 }
+async function loadHistory() {
 
-window.onload = () => {
+    const response = await fetch("http://localhost:5000/history");
+
+    const chats = await response.json();
+
+    historyList.innerHTML = "";
+
+    chats.forEach(chat => {
+
+        const li = document.createElement("li");
+
+        li.textContent = chat.user_message;
+
+        historyList.appendChild(li);
+
+    });
+
+}
+window.onload = async () => {
 
     const saved = localStorage.getItem("chatHistory");
 
-    if(saved){
+    if (saved) {
 
         chatBox.innerHTML = saved;
 
     }
+
+    await loadHistory();
 
 }
 downloadBtn.addEventListener("click", () => {

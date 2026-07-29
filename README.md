@@ -3,6 +3,9 @@
 An AI-powered healthcare web application that helps users with health-related information through an intelligent chatbot and healthcare utilities.
 
 ---
+## 🌐 Live Demo
+
+https://your-vercel-url.vercel.app
 
 ## 🚀 Features
 
@@ -38,7 +41,9 @@ An AI-powered healthcare web application that helps users with health-related in
 - Llama 3.2
 
 ### Storage
+
 - Local Storage
+- Supabase (for chat history, if implemented)
 
 ---
 
@@ -65,6 +70,42 @@ AI Healthcare Assistant
 ├── .gitignore
 └── README.md
 ```
+## ▶️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/pujithavemuri07-maker/AI-Healthcare-Assistant.git
+```
+
+### 2. Go to the Project Folder
+
+```bash
+cd AI-Healthcare-Assistant
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start Ollama
+
+```bash
+ollama run llama3.2
+```
+
+### 5. Start the Backend
+
+```bash
+cd server
+node server.js
+```
+
+### 6. Open the Frontend
+
+Open `client/index.html` in your browser, or run it using Live Server.
 
 ---
 
