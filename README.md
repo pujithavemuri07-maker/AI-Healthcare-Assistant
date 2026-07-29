@@ -5,7 +5,7 @@ An AI-powered healthcare web application that helps users with health-related in
 ---
 ## 🌐 Live Demo
 
-https://your-vercel-url.vercel.app
+https://ai-healthcare-assistant-eight.vercel.app
 
 ## 🚀 Features
 
