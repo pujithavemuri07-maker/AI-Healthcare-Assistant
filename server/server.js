@@ -1,8 +1,8 @@
 const axios = require("axios");
+const supabase = require("./config/supabase");
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config({ path: "./server/.env" });
-const ai = require("./config/gemini");
 
 const app = express();
 
@@ -14,44 +14,87 @@ app.use(express.json());
 ========================== */
 
 app.post("/chat", async (req, res) => {
+
     try {
+
         const { message } = req.body;
 
-        const response = await axios.post(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-            {
-                contents: [
-                    {
-                        parts: [
-                            {
-                                text: `You are an AI Healthcare Assistant.
+        const response = await fetch("http://127.0.0.1:11434/api/generate", {
 
-Give general health information only.
+            method: "POST",
 
-Do not diagnose diseases or replace a doctor.
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                model: "llama3.2",
+
+                prompt: `
+You are an AI Healthcare Assistant.
+
+Give only general health information.
+
+Never diagnose diseases.
+
+Recommend consulting a doctor for serious symptoms.
 
 User:
 ${message}
 
-Assistant:`
-                            }
-                        ]
-                    }
-                ]
-            }
-        );
+Assistant:
+`,
 
+                stream: false
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        console.log("Ollama Response:", data);
+
+        const aiReply = data.response;
+
+        // Save chat history in Supabase
+        try {
+
+            const { error } = await supabase
+                .from("chat_history")
+                .insert([
+                    {
+                        user_message: message,
+                        ai_reply: aiReply
+                    }
+                ]);
+
+            if (error) {
+                console.log("Supabase Error:", error);
+            }
+
+        } catch (err) {
+
+            console.log("Supabase Exception:", err);
+
+        }
+
+        // Send response back to frontend
         res.json({
-            reply: response.data.candidates[0].content.parts[0].text
+            reply: aiReply
         });
 
     } catch (error) {
-        console.error(error.response?.data || error.message);
+
+        console.error("Chat Error:", error);
 
         res.status(500).json({
-            reply: "Unable to connect to Gemini."
+            reply: "Unable to connect to Ollama."
         });
+
     }
+
 });
 
 
@@ -204,7 +247,37 @@ This information is for educational purposes only and should not replace profess
 /* ==========================
    SERVER
 ========================== */
+app.get("/test-supabase", async (req, res) => {
 
+    const { data, error } = await supabase
+        .from("users")
+        .insert([
+            {
+                name: "Pujitha",
+                email: "pujitha@gmail.com"
+            }
+        ])
+        .select();
+
+    if (error) return res.json(error);
+
+    res.json(data);
+
+});
+app.get("/history", async (req, res) => {
+
+    const { data, error } = await supabase
+        .from("chat_history")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        return res.status(500).json(error);
+    }
+
+    res.json(data);
+
+});
 const PORT = 5000;
 
 app.listen(PORT, () => {
